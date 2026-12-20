@@ -38,7 +38,7 @@ Tiny Shakespeare dataset by Andrej Karpathy.
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone git clone https://github.com/Anitej07/GPT-From-Scratch.git
 cd GPT-From-Scratch
 ```
 
