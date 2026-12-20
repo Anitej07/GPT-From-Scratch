@@ -145,12 +145,53 @@ class GPTLanguageModel(nn.Module):
 
 model = GPTLanguageModel().to(device)
 
+
+
 print("GPT model created successfully!")
 print("Device:", device)
 print("Parameters:", sum(p.numel() for p in model.parameters()))
 
-context = torch.zeros((1, 1), dtype=torch.long, device=device)
-generated = model.generate(context, max_new_tokens=200)
+@torch.no_grad()
+def estimate_loss():
+    model.eval()
+    results = {}
 
-print("\nInitial generated text:\n")
-print(decode(generated[0].tolist()))
+    for split_name in ["train", "val"]:
+        losses = torch.zeros(100)
+
+        for k in range(100):
+            x, y = get_batch(split_name)
+            logits, loss = model(x, y)
+            losses[k] = loss.item()
+
+        results[split_name] = losses.mean().item()
+
+    model.train()
+    return results
+
+optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
+
+print("\nStarting training...\n")
+
+for step in range(max_iters):
+    if step % 500 == 0:
+        losses = estimate_loss()
+        print(
+            "Step:", step,
+            "Train loss:", round(losses["train"], 4),
+            "Val loss:", round(losses["val"], 4)
+        )
+
+    x, y = get_batch("train")
+
+    logits, loss = model(x, y)
+
+    optimizer.zero_grad(set_to_none=True)
+    loss.backward()
+    optimizer.step()
+
+print("\nTraining completed!")
+
+torch.save(model.state_dict(), "gpt_model.pth")
+
+print("Model saved as gpt_model.pth")
