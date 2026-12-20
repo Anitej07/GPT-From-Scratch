@@ -68,3 +68,23 @@ This project helped explore neural networks, attention mechanisms, Transformer a
 ## Credits
 
 Inspired by Andrej Karpathy's Let's Build GPT tutorial.
+## Model Evaluation
+
+The GPT model was trained on the Tiny Shakespeare dataset and evaluated using training loss, validation loss and perplexity.
+
+### Results
+
+| Evaluation Metric | Training | Validation |
+|---|---:|---:|
+| Cross Entropy Loss | 1.7216 | 1.8665 |
+| Perplexity | 5.5934 | 6.4655 |
+
+### Understanding the Results
+
+- **Training Loss:** Measures how well the model predicts characters in the training dataset.
+- **Validation Loss:** Measures how well the model performs on unseen data.
+- **Perplexity:** Measures the model's uncertainty when predicting the next character. Lower values generally indicate better predictions.
+
+The results indicate that the model learned character-level patterns from the Shakespeare dataset and generated Shakespeare-style text.
+
+*Note: Results are from one training run and may vary between runs.*
