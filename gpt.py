@@ -195,3 +195,22 @@ print("\nTraining completed!")
 torch.save(model.state_dict(), "gpt_model.pth")
 
 print("Model saved as gpt_model.pth")
+
+print("\nGenerating text...\n")
+
+model.eval()
+
+context = torch.zeros((1, 1), dtype=torch.long, device=device)
+
+generated = model.generate(context, max_new_tokens=1000)
+
+output = decode(generated[0].tolist())
+
+print("Generated Shakespeare-like text:\n")
+print(output)
+
+with open("generated.txt", "w", encoding="utf-8") as f:
+    f.write(output)
+
+print("\nGenerated text saved to generated.txt")
+
