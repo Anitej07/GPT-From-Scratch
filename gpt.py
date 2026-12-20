@@ -192,7 +192,7 @@ for step in range(max_iters):
 
 print("\nTraining completed!")
 
-torch.save(model.state_dict(), "gpt_model.pth")
+torch.save(model.state_dict(), "checkpoints/gpt_model.pth")
 
 print("Model saved as gpt_model.pth")
 
@@ -214,3 +214,35 @@ with open("generated.txt", "w", encoding="utf-8") as f:
 
 print("\nGenerated text saved to generated.txt")
 
+
+@torch.no_grad()
+def evaluate_model():
+    model.eval()
+
+    results = {}
+
+    for split_name in ["train", "val"]:
+        losses = []
+
+        for _ in range(100):
+            x, y = get_batch(split_name)
+            logits, loss = model(x, y)
+            losses.append(loss.item())
+
+        avg_loss = sum(losses) / len(losses)
+        perplexity = torch.exp(torch.tensor(avg_loss)).item()
+
+        results[split_name] = (avg_loss, perplexity)
+
+    model.train()
+
+    return results
+
+results = evaluate_model()
+
+print("\nFINAL MODEL EVALUATION")
+
+for split_name, values in results.items():
+    print(split_name.upper())
+    print("Loss:", round(values[0], 4))
+    print("Perplexity:", round(values[1], 4))
