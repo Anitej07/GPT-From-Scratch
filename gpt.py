@@ -209,11 +209,10 @@ output = decode(generated[0].tolist())
 print("Generated Shakespeare-like text:\n")
 print(output)
 
-with open("generated.txt", "w", encoding="utf-8") as f:
+with open("outputs/generated.txt", "w", encoding="utf-8") as f:
     f.write(output)
 
-print("\nGenerated text saved to generated.txt")
-
+print("\nGenerated text saved to outputs/generated.txt")
 
 @torch.no_grad()
 def evaluate_model():
